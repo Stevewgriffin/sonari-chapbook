@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonari Music Group — Brand & Product Foundation</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9626f;
+      --gold-light: #e0a3ab;
+      --navy: #3a3640;
+      --ink: #2d2b2e;
+      --mid: #6b6875;
+      --light: #9994a1;
+      --rule: #e8e5e0;
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 max(1.5rem, 5vw);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      height: 36px;
+      width: auto;
+    }
+
+    .nav-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ── Cover ── */
+    .cover {
+      min-height: 100svh;
+      padding: 0 max(1.5rem, 8vw);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 50vw; height: 60vw;
+      max-width: 600px; max-height: 700px;
+      background: radial-gradient(ellipse at 70% 30%, rgba(201,98,111,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-logo {
+      width: clamp(140px, 20vw, 220px);
+      height: auto;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+    }
+
+    .cover-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.35s forwards;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cover-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--mid);
+      max-width: 540px;
+      line-height: 1.5;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .cover-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.65s forwards;
+    }
+
+    .cover-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .cover-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ── TOC ── */
+    .toc {
+      padding: 5rem max(1.5rem, 8vw);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .toc-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 2.5rem;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink);
+      transition: color 0.2s;
+    }
+
+    .toc-item:hover { color: var(--gold); }
+
+    .toc-num {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--gold);
+      min-width: 28px;
+      opacity: 0.7;
+    }
+
+    .toc-title {
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Main content ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 max(1.5rem, 5vw);
+    }
+
+    /* ── Sections ── */
+    .section {
+      padding: 6rem 0 4rem;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-num {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-style: italic;
+    }
+
+    /* ── Typography ── */
+    .prose p {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .prose p:last-child { margin-bottom: 0; }
+
+    .prose h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      color: var(--ink);
+      margin: 2.5rem 0 0.75rem;
+      line-height: 1.3;
+    }
+
+    /* ── Pull quote ── */
+    .pull-quote {
+      margin: 2.5rem 0;
+      padding: 2rem 2rem 2rem 2.5rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(201, 98, 111, 0.04);
+    }
+
+    .pull-quote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem) !important;
+      line-height: 1.6 !important;
+      color: var(--navy) !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* ── Tables ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2.5rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 480px;
+    }
+
+    thead tr {
+      background: var(--navy);
+      color: white;
+    }
+
+    thead th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    thead th:not(:first-child) { text-align: center; }
+
+    tbody tr:nth-child(odd) { background: #f5f4f0; }
+    tbody tr:nth-child(even) { background: var(--white); }
+
+    tbody tr.highlight {
+      background: var(--navy);
+      color: white;
+    }
+
+    tbody tr.highlight-gold {
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    tbody td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      line-height: 1.4;
+    }
+
+    tbody td:not(:first-child) { text-align: center; }
+
+    tbody tr.subrow td:first-child {
+      padding-left: 2rem;
+      color: var(--mid);
+    }
+
+    tbody tr.section-row td {
+      background: #edeae6;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Driver table special ── */
+    .driver-table thead th:first-child { width: 100px; }
+
+    tbody tr.appetite { background: #fdf2e9; }
+    tbody tr.approval { background: #eef5ef; }
+    tbody tr.ambition { background: #edf1f5; }
+
+    /* ── Footnote ── */
+    .footnote {
+      font-size: 0.78rem;
+      color: var(--light);
+      margin-top: 1rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ── Divider ── */
+    .gold-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+
+    /* ── Closing ── */
+    .closing {
+      padding: 6rem max(1.5rem, 8vw);
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .closing-name {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .closing-url {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .closing-sub {
+      font-size: 0.78rem;
+      color: var(--light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem max(1.5rem, 5vw);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--light);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .nav-meta { display: none; }
+
+      .cover { padding-top: 80px; min-height: 100svh; }
+
+      .toc-grid { grid-template-columns: 1fr; }
+
+      .pull-quote { padding: 1.5rem 1.25rem 1.5rem 1.5rem; }
+
+      .section { padding: 4rem 0 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-brand" href="#top"><img src="sonari-logo.png" alt="Sonari Music Group" class="nav-logo" /></a>
+  <span class="nav-meta">Brand &amp; Product Foundation · Feb 2026 · Confidential</span>
+</nav>
+
+<!-- Cover -->
+<section class="cover" id="top">
+  <img src="sonari-logo.png" alt="Sonari Music Group" class="cover-logo" />
+  <p class="cover-eyebrow">A Division of the Compass Institute</p>
+  <h1 class="cover-title">The sound that fits<br>together perfectly<br>with <em>who you are.</em></h1>
+  <p class="cover-tagline">Sung as the truest expression of one voice to one person.</p>
+  <div class="cover-meta">
+    <div class="cover-rule"></div>
+    <span class="cover-date">Brand &amp; Product Foundation Document &nbsp;·&nbsp; February 2026 &nbsp;·&nbsp; Confidential</span>
+  </div>
+</section>
+
+<!-- Table of Contents -->
+<section class="toc">
+  <p class="toc-label">Contents</p>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s01"><span class="toc-num">01</span><span class="toc-title">Who Is Steve Griffin</span></a>
+    <a class="toc-item" href="#s02"><span class="toc-num">02</span><span class="toc-title">The Name</span></a>
+    <a class="toc-item" href="#s03"><span class="toc-num">03</span><span class="toc-title">What a Sonari Is and What It Is Not</span></a>
+    <a class="toc-item" href="#s04"><span class="toc-num">04</span><span class="toc-title">The Formation Layer</span></a>
+    <a class="toc-item" href="#s05"><span class="toc-num">05</span><span class="toc-title">The Science Behind It</span></a>
+    <a class="toc-item" href="#s06"><span class="toc-num">06</span><span class="toc-title">How It Works — The Sonari Experience</span></a>
+    <a class="toc-item" href="#s07"><span class="toc-num">07</span><span class="toc-title">The Driver-Based Library</span></a>
+    <a class="toc-item" href="#s08"><span class="toc-num">08</span><span class="toc-title">Organizational Architecture</span></a>
+    <a class="toc-item" href="#s09"><span class="toc-num">09</span><span class="toc-title">The Market Opportunity</span></a>
+    <a class="toc-item" href="#s10"><span class="toc-num">10</span><span class="toc-title">Platform Strategy &amp; IP Integrity</span></a>
+    <a class="toc-item" href="#s11"><span class="toc-num">11</span><span class="toc-title">What a Sonari Is Not — The Full Declaration</span></a>
+    <a class="toc-item" href="#s12"><span class="toc-num">12</span><span class="toc-title">Responding to the Critics</span></a>
+  </div>
+</section>
+
+<!-- Main -->
+<main>
+
+  <!-- 01 -->
+  <article class="section" id="s01">
+    <header class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Who Is Steve Griffin</h2>
+    </header>
+    <div class="prose">
+      <p>Some people arrive at their life's work by accident. Steve Griffin arrived at his by accumulation — thirty years of building things the world was not ready for yet, watching others profit from what he pioneered, and quietly developing a framework for understanding human beings that would eventually make everything else make sense.</p>
+      <p>Sonari Music Group is not a startup idea. It is the destination of a life's work finally arriving at the technology and moment it always required.</p>
+
+      <h3>The First Instinct — Formation Through Story and Music</h3>
+      <p>Before there was a music industry career, before there was a distribution empire, before there was a Supreme Court case, there was a kids video company in Dallas called Nest Entertainment.</p>
+      <p>In the early 1990s, Steve Griffin helped build something genuinely original. Nest Entertainment produced formation content for children — thirty-minute episodes telling the stories of Old Testament heroes, New Testament heroes, and American heroes like Benjamin Franklin — using real animators who had worked at Disney. Every episode was scored with original music written specifically to anchor the formation content emotionally in the child watching it.</p>
+      <p>Story. Character. Original music. Delivered directly to families. This was not entertainment in the conventional sense. It was a deliberate attempt to shape values, identity, and character through narrative and sound. Formation work dressed as children's television — and it worked.</p>
+      <p>But what made Nest truly innovative was not the content. It was how they sold it. Steve developed a distribution model that the entire Christian media industry would eventually copy — twelve hundred independent sales agents in a modified direct sales structure, combined with long-form infomercials before the format was widely understood or accepted. The target audience was parents and grandparents — the people who most wanted their children and grandchildren shaped by something worth becoming.</p>
+      <p>The model worked so well that Time Warner came to study it. Bill Gaither came to study it. Both went on to build enormously successful direct-to-consumer franchises using the architecture Steve had already built and proven.</p>
+      <p>He seeded an industry. Others harvested it. He moved on to the next thing.</p>
+      <p>This pattern — building something genuinely innovative, watching larger players replicate it, and pressing forward anyway — would define Steve Griffin's entire career. Not with bitterness. With the restless clarity of a man who understood that the idea always mattered more than the credit.</p>
+
+      <h3>The Music Industry — Building From the Inside</h3>
+      <p>In the mid-1990s, Jimmy Bowen — one of the most powerful figures in Nashville — brought Steve Griffin into EMI Christian Music Group with a specific mandate. Not to run the label. Not to manage artists. But to recreate the direct-to-consumer relationship he had built at Nest Entertainment — this time for music.</p>
+      <p>Bowen recognized something rare. Steve understood both the content and the pipeline. He knew what formation-centered music was supposed to do in a person's life and he knew how to get it from the artist directly into the hands of the people who needed it — without the friction, extraction, and delay of traditional retail.</p>
+      <p>The operation Steve helped build — Chordant, the distribution and marketing arm of EMI Christian Music Group — became a powerhouse. Multiple Christian music labels acquired and unified under one infrastructure. Distribution Company of the Year.</p>
+      <p>He did not want to leave. When Bill Hearn — son of Sparrow Records founder Billy Ray Hearn — was named president, the politics of succession required restructuring. Steve was shown the door. He grieved the seat. And he carried with him something no departure could touch — a complete understanding of how the music industry worked from the inside, what it did well, what it failed to do, and where the gap between artist and listener was still waiting to be closed.</p>
+
+      <h3>The Gap That Would Not Leave Him Alone</h3>
+      <p>The gap Steve had identified was simple and stubborn. Artists made music to connect with specific human beings — to be heard, to matter, to reach someone in the particular truth of their experience. The label system was extraordinarily good at manufacturing and distributing music at scale. It was structurally incapable of closing the last mile — the distance between a song written for everyone and the person who needed to feel it was written for them.</p>
+      <p>What if that last mile could be closed? Not by better marketing. Not by better playlists. But by actually writing the song for the person? This question would wait for technology to catch up with it.</p>
+
+      <h3>Morpheus — The Vision and the Lesson</h3>
+      <p>The original vision for Morpheus was not piracy. It was liberation.</p>
+      <p>Steve Griffin entered the peer-to-peer technology space with the same conviction that had driven every previous chapter — that the most powerful transaction in music happens when the artist and the listener are as close together as possible, with nothing extracting value between them. Morpheus was conceived as a platform where artists could distribute their music directly to listeners without surrendering ownership, without giving up revenue, without needing a corporation's permission to reach their audience.</p>
+      <p>The technology Morpheus licensed appeared to be a fully distributed architecture — no central server, no single point of control, no mechanism for monitoring or managing what users shared across the network. This was both its promise and, as it turned out, its problem. What was not known at the time was that the underlying technology — licensed from Kazaa — contained a centralized directory component that created exactly the kind of structural liability the distributed architecture was supposed to avoid.</p>
+      <p>The vision was right. The full picture of what had been built was not.</p>
+      <p>When the platform's direction became clear — when investors pushed toward territory that violated his convictions about the dignity of creative work and the rights of artists — Steve did something that cost him significantly and revealed everything about his character.</p>
+      <p>He resigned.</p>
+      <p>And then he voluntarily reached out to the lawyers pursuing the case — lawyers who had already deposed him — because he believed they deserved to understand things he knew to be true. He had never been dishonest in his earlier depositions. They simply had not asked the right questions. He made sure they got the answers.</p>
+      <p>The case — <em>MGM Studios, Inc. v. Grokster, Ltd.</em> — reached the United States Supreme Court in 2005, one of the most significant technology and copyright decisions in American legal history. The industry won. Steve Griffin was already gone.</p>
+      <p>What he carried out of that chapter was not shame. It was clarity. The only sustainable model for music and technology is one built on genuine respect for the creative act — and on complete transparency about what you have actually built. Both convictions are embedded in every architectural decision Sonari Music Group has ever made.</p>
+
+      <h3>The Formation Years — Building the Framework</h3>
+      <p>The chapters that followed were not detours. They were the deepest preparation of all.</p>
+      <p>Steve Griffin spent years developing what would become the intellectual foundation of the Compass Institute for Authentic Enterprise and Leadership — a B-Corporation built around a single conviction: the world's most urgent need is not better information but better formation. Not smarter people. More fully human ones.</p>
+      <p>Out of that work came the Three Life Drivers framework — the insight that every human being is fundamentally shaped by three core motivational forces: Appetite, the hunger for experience and sensation; Approval, the need to belong and be valued; and Ambition, the drive to achieve and leave a mark.</p>
+      <p>Out of that work came the Sixteen Settled Truths, the AlignIQ assessment system, and a question that connected back to music in a way Steve had not fully anticipated. If every human being has a unique motivational architecture — and if music heard between the ages of twelve and twenty-five is neurologically encoded as identity data during the years a person is becoming who they are — then what would it mean to write a song from that architecture, in that sonic language, for that specific person?</p>
+
+      <div class="pull-quote">
+        <p>What would it mean for someone to hear a song that actually knew them?</p>
+      </div>
+
+      <h3>Sonari — The Completed Idea</h3>
+      <p>Sonari Music Group exists because Steve Griffin spent thirty years building toward a question that technology could finally answer.</p>
+      <p>At Nest Entertainment he learned that formation content with original music, delivered directly to the people who needed it, could change what a child believed about who they could become. At EMI he learned the architecture of the music industry from the inside. Through Morpheus he learned what happens when distribution technology loses its ethical foundation — and he paid the price of his convictions rather than stay. Through the Compass Institute he built the framework that could finally answer the question he had been circling his entire career.</p>
+      <p>Every chapter was preparation for this one.</p>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="section" id="s02">
+    <header class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">The Name</h2>
+    </header>
+    <div class="prose">
+      <p>Sonari. Pronounced so-NAR-ee. A word built to carry meaning at three distinct layers simultaneously.</p>
+
+      <h3>SON — From the Latin <em>sonare</em></h3>
+      <p>To sound. To resonate. To ring true. The root of sonata, symphony, sonic. The oldest word for the phenomenon of sound finding its proper form — not noise, not volume, but resonance. Truth made audible.</p>
+
+      <h3>ARI — Three Meanings, One Word</h3>
+      <p>From the Italian <em>aria</em> — the solo vocal composition where all action stops and a single voice sings interior truth directly to one person. In its original operatic context, the aria is the moment when the character stops performing for the audience and begins speaking from the deepest place of their actual experience. That is precisely what a Sonari does.</p>
+      <p>From the Greek prefix <em>ari</em> — the superlative. The most excellent. The very best. Not merely good. The highest possible expression of the thing.</p>
+      <p>From the Proto-Indo-European root <em>ar</em> — to fit together. The origin of art, harmony, and order. Things finding their proper form. The ancient intuition that beauty is not decoration but rightness.</p>
+
+      <div class="pull-quote">
+        <p>The sound that fits together perfectly with who you are, sung as the truest expression of one voice to one person.</p>
+      </div>
+
+      <p>Sonari Music Group operates at sonari.music — a domain registered through the .music extension, the verified music industry registry that requires proof of music business activity. The extension is not merely an address. It is a declaration. Sonari is not a technology company that happens to produce music. It is a music company that uses technology in service of the most human possible mission.</p>
+      <p>A Sonari is also its own genre — the first category of music in history defined not by instrumentation or cultural origin but by motivational architecture and personal resonance. Built from the inside out. From who a person actually is. Motown owned soul. Sun Records owned early rock and roll. Sonari Music Group owns the genre it invented — and owns the only framework capable of producing it authentically.</p>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="section" id="s03">
+    <header class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">What a Sonari Is<br><em>and What It Is Not</em></h2>
+    </header>
+    <div class="prose">
+      <p>Let's be honest about something first.</p>
+      <p>A Sonari will never write a song the way Paul Simon wrote The Sound of Silence at twenty-three, sitting alone with a guitar in his bathroom with the lights off. It will never produce the raw confessional ache of Joni Mitchell working through her own life in real time on Blue. It will never carry the particular genius of a human artist who has lived something and found the exact words that make a stranger feel less alone.</p>
+      <p>That is not what a Sonari is trying to do.</p>
+      <p>A Sonari is not competing with Bon Jovi. It is not competing with Ed Sheeran. It is not a substitute for the music you stream, the concert you attend, the album that got you through the hardest year of your life. That music was written by a human being to resonate with as many people as possible — to find the universal truth inside a specific experience and broadcast it wide enough that millions of people hear themselves in it. That is one of the most remarkable things human beings do and Sonari has no interest in replacing it.</p>
+      <p>What Sonari is doing is something entirely different. Something that has never existed before.</p>
+      <p>Think about what actually happens on a birthday. Or an anniversary. Or the moment a parent watches a child graduate. These are not moments that need a song written for everyone. They are moments that need a song written for one person.</p>
+      <p>Not a Hallmark card with a melody. Not a generic happy birthday played on voicemail. Not AI-generated content assembled from lyrical templates and delivered without knowledge of who is receiving it.</p>
+      <p>A Sonari is a song written from the inside out — from the specific motivational architecture of the person it is for. Their Three Life Drivers. The particular configuration of Appetite, Approval, and Ambition that constitutes the signature of their interior life. The sonic landscape encoded in their soul during the years between twelve and twenty-five when music stopped being background and became identity.</p>
+      <p>The lyrics land differently than any other song the recipient has ever heard — not because they are more beautifully written than a Joni Mitchell lyric, but because they are written about the specific truths of this specific person's life. The references resonate. The emotional arc follows the shape of their actual story. The sound feels familiar in a way they may not be able to explain — because it speaks the musical language of the years they were becoming who they are.</p>
+      <p>This is the aria in its truest sense. Not the operatic performance for an audience of thousands. The original meaning — a solo vocal composition where everything else stops and one voice sings interior truth directly to one person.</p>
+
+      <div class="pull-quote">
+        <p>A Sonari says what almost no song in history has been designed to say: I know you.</p>
+      </div>
+
+      <p>Not I know people like you. Not I know the universal experience of love or loss that you share with millions of others. I know you. Specifically. The particular person you are. The particular drivers that shape how you move through the world. The particular music that was playing during the years you were being formed. And this was written for you — not for anyone else.</p>
+      <p>That is not artificial intelligence generating lyrics for the masses. That is a new category of music that has never existed before — defined not by genre or geography but by the motivational architecture and personal resonance of one human being.</p>
+    </div>
+  </article>
+
+  <!-- 04 -->
+  <article class="section" id="s04">
+    <header class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">The Formation Layer</h2>
+    </header>
+    <div class="prose">
+      <p>Sonari Music Group exists because of a conviction that the world changes when people are truly known.</p>
+      <p>Not managed. Not marketed to. Not entertained. Known.</p>
+      <p>Being known is not a feature of the Sonari product. It is the precondition for everything that matters — for self-understanding, for authentic relationship, for the kind of character formation that actually changes how a person lives. The Compass Institute has spent years building the framework to understand what drives human beings at their deepest level. Sonari is the application of that framework to the most emotionally resonant medium human beings have ever produced.</p>
+      <p>Every Sonari is a formation event disguised as a gift.</p>
+      <p>The consumer sees a beautiful, deeply personal musical gift delivered at an emotionally significant moment. The Compass Institute knows that something more is happening. The person receiving a Sonari is being reflected back to themselves — their drivers, their story, their sonic identity — in a way that requires no explanation and no invitation. Formation happens in the receiving, not in the announcement.</p>
+
+      <div class="pull-quote">
+        <p>The world changes one known person at a time.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 -->
+  <article class="section" id="s05">
+    <header class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">The Science Behind It</h2>
+    </header>
+    <div class="prose">
+      <p>The promise Sonari makes is not sentimental. It is neurological.</p>
+      <p>Research pioneered by musicologist and neuroscientist Daniel Levitin establishes what is known as the reminiscence bump — the phenomenon whereby music heard between approximately the ages of twelve and twenty-five is encoded in the brain differently than music encountered at any other point in life. This is the period of identity formation. The brain is establishing the neural pathways that will define emotional response, self-concept, and motivational architecture for the rest of a person's life.</p>
+      <p>Music encountered during this window does not become a preference. It becomes identity data. The sonic landscape of those years is neurologically woven into who a person is. Decades later, a song from that period does not merely trigger nostalgia. It activates the self.</p>
+      <p>Sonari uses birth year as the primary key to unlock that encoded landscape. Every recipient's generational imprint window is calculated. The sonic vocabulary of their formation years — tempo, instrumentation, vocal quality, production texture, harmonic complexity — becomes the foundation of the song written for them.</p>
+      <p>This is why the singer-songwriter tradition is Sonari's primary vehicle. The intimate, confessional acoustic tradition — from James Taylor and Carole King through Sheryl Crow and Dave Matthews to Ed Sheeran and Hozier — creates the sonic space for deeply personal, formation-centered lyrics to land with maximum emotional weight. It is not the loudest tradition in music. It is the most personal. And personal is precisely what a Sonari must be.</p>
+      <p>The Three Life Drivers provide the second scientific layer. When Driver profiling and generational imprint data are combined, the result is a compositional brief of extraordinary precision — a map of the emotional territory the song must occupy to resonate at the deepest possible level. A five-minute Sonari is long by design. This is not a radio single. It is an aria — and an aria takes the time it needs to say what it came to say.</p>
+    </div>
+  </article>
+
+  <!-- 06 -->
+  <article class="section" id="s06">
+    <header class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">How It Works —<br><em>The Sonari Experience</em></h2>
+    </header>
+    <div class="prose">
+      <p>The Sonari experience is designed to be simple for the buyer and profound for the recipient. One flat price: twenty-five dollars. No tiers. No upsells. A decision as easy as a greeting card and a result that is nothing like one.</p>
+
+      <h3>Step One — The Occasion</h3>
+      <p>The buyer identifies the occasion and the recipient. Birthday. Anniversary. Mother's Day. Father's Day. Graduation. Wedding. A milestone that deserves more than a card.</p>
+
+      <h3>Step Two — The Ten Questions</h3>
+      <p>The buyer completes a ten-question recipient profile drawn from the Three Life Drivers framework. Not a clinical assessment. A warm, guided conversation. What does this person love most? What do they fear losing? What drives them to get up in the morning? What would they want to be remembered for? The answers map to the Driver architecture without the recipient ever knowing the framework exists.</p>
+
+      <h3>Step Three — The Alignment Check (Internal)</h3>
+      <p>Before the buyer ever sees a version, the Voice Engine runs an internal Driver Validation Pass — an automated quality check that reads the generated lyrics against the recipient's Driver profile derived from the ten questions. This is Sonari's quality guarantee. It asks not whether the song sounds good but whether the song's emotional architecture actually matches this person's motivational reality.</p>
+      <p>A lyric that implies romantic love when the relationship is a father and daughter gets flagged. A line that suggests self-sufficiency when the recipient's dominant driver is Approval gets recalibrated. The buyer never sees this step. The recipient never knows it happened. But it is the reason every published Sonari lands the way it is supposed to.</p>
+
+      <h3>Step Four — Three Versions</h3>
+      <p>The buyer receives three distinct versions of the song — same Driver architecture, same generational imprint, same occasion — but with variation in lyrical approach, emotional angle, and sonic texture. Not three random generations. Three considered expressions of the same truth about the same person.</p>
+
+      <h3>Step Five — The Conversation</h3>
+      <p>The buyer listens. Something may feel slightly off — not wrong exactly, but not quite right. The lyric implies romantic love when the relationship is a close friendship. The tone reads celebratory when the person is more reflective. The buyer flags it in plain language — the same way they would tell a human songwriter. That line sounds like I am in love with her but this is about my daughter. The Voice Engine recalibrates. Regenerates. The buyer listens again.</p>
+      <p>This conversation continues until the song feels exactly right. There is no time limit. No iteration cap. The buyer knows the recipient better than any system does — and the system is designed to receive that knowledge and apply it.</p>
+
+      <h3>Step Six — Publish</h3>
+      <p>When the buyer presses publish, the song locks. It becomes a Sonari. The delivery experience is beautiful — a personalized note explaining what the song is and why it was written specifically for this person. The recipient hears their song for the first time.</p>
+      <p>What happens in that moment is why Sonari exists.</p>
+
+      <div class="pull-quote">
+        <p>Nothing is locked until the buyer says it is ready. The publish button is a moment of intentional release — I made this right.</p>
+      </div>
+
+      <p><em>Sonari Music Group retains full intellectual property ownership of every published Sonari — the lyrics, the motivational architecture, the sound recording, and the Driver-based creative framework that produced it. The buyer receives a personal use license. The song belongs to their story. The IP belongs to Sonari. This is the Hallmark model applied to music. Hallmark owns every verse ever printed inside every card ever sold. Sonari owns every song ever commissioned through its platform.</em></p>
+    </div>
+  </article>
+
+  <!-- 07 -->
+  <article class="section" id="s07">
+    <header class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">The Driver-Based Library<br><em>and Playlist Intelligence</em></h2>
+    </header>
+    <div class="prose">
+      <p>Every Sonari ever commissioned accumulates into something that grows more valuable with every transaction — a thematic content library organized not by genre or mood or artist, but by motivational architecture.</p>
+      <p>This is a problem Spotify has spent billions trying to solve and cannot. Their recommendation engine is extraordinarily sophisticated. It knows what you listen to, how long you stay, when you skip. It reads behavior with remarkable precision. But behavior is the outside. Sonari works from the inside.</p>
+      <p>Sonari knows your Drivers. When you come to the library and ask for songs about love, or songs about grief, or songs about what it means to be fully alive — Sonari does not search a genre. It searches the intersection of your motivational architecture and that emotional territory.</p>
+
+      <h3>The Same Request. Three Completely Different Songs.</h3>
+
+      <div class="table-wrap">
+        <table class="driver-table">
+          <thead>
+            <tr>
+              <th>Driver</th>
+              <th>Songs About Love</th>
+              <th>Songs About Grief</th>
+              <th>Songs About Living Fully</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="appetite">
+              <td><strong>Appetite</strong></td>
+              <td>Presence, sensation, the physical reality of another person</td>
+              <td>The loss of presence — the sensory void left behind</td>
+              <td>Experience, adventure, the fullness of being alive</td>
+            </tr>
+            <tr class="approval">
+              <td><strong>Approval</strong></td>
+              <td>Belonging, being chosen, the fear of losing connection</td>
+              <td>Losing the one who knew you most completely</td>
+              <td>Community, being seen, meaning found in relationship</td>
+            </tr>
+            <tr class="ambition">
+              <td><strong>Ambition</strong></td>
+              <td>Partnership — love as the foundation of what is being built</td>
+              <td>Losing the one who believed in what you were building</td>
+              <td>Legacy, purpose, leaving something that matters behind</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>No platform on earth can navigate those distinctions. Sonari can — because it built the framework that defines them.</p>
+      <p>The library becomes a second product entirely distinct from the commissioned gifting experience. A subscriber-accessible catalog organized by Driver profile and emotional theme. Licensable to streaming platforms simultaneously — Spotify, Apple Music, Amazon Music — without exclusivity, preserving Sonari's negotiating leverage at every table.</p>
+
+      <div class="pull-quote">
+        <p>Spotify knows what you listen to. Sonari knows why. That distinction is the entire business.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 08 -->
+  <article class="section" id="s08">
+    <header class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Organizational Architecture</h2>
+    </header>
+    <div class="prose">
+      <p>Sonari Music Group operates as a consumer-facing creative division of the Compass Institute for Authentic Enterprise and Leadership — a B-Corporation founded by Steve Griffin and headquartered in Franklin, Tennessee.</p>
+      <p>The three-tier structure serves a deliberate purpose. The Compass Institute maintains its integrity as an academic and formation institution. Sonari Music Group operates with full commercial freedom as a music company. The mission flows between them without either compromising the other.</p>
+
+      <h3>The Compass Institute</h3>
+      <p>Parent organization. B-Corporation. Holder of the Three Life Drivers framework, the AlignIQ assessment system, the Sixteen Settled Truths, and all formation-centered intellectual property. The academic and philosophical foundation from which Sonari's Voice Engine is built.</p>
+
+      <h3>Sonari Music Group</h3>
+      <p>Consumer creative division. Operating at sonari.music. Owner of all music IP generated through the Sonari platform — compositions, lyrics, sound recordings, the Driver Validation Pass architecture, and the dataset accumulating from every transaction.</p>
+
+      <h3>Intellectual Property Position</h3>
+      <p>Sonari Music Group retains full copyright ownership of every song produced through its platform. The buyer purchases a personal use license. They are not co-creators. They provided inputs the way a customer filling out a personalized card provides inputs. Every transaction builds the catalog. Every song in the catalog appreciates in value. The catalog becomes the primary strategic asset — worth more than the transaction business that built it.</p>
+    </div>
+  </article>
+
+  <!-- 09 -->
+  <article class="section" id="s09">
+    <header class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">The Market Opportunity</h2>
+    </header>
+    <div class="prose">
+      <h3>The Macro Opportunity</h3>
+      <p>The global personalized gifting market is valued at $30–40 billion and growing at 8–10% annually. Within that market, music-based gifting has no established category leader — because personalized music at this level of sophistication has never existed.</p>
+      <p>Birthday occasions alone represent 4–5 billion annual events globally. Mother's Day, Father's Day, anniversaries, graduations, weddings, and bereavement represent billions more. At 0.1% penetration in English-speaking markets alone, Sonari is looking at millions of annual transactions. That is not a niche. That is a category.</p>
+
+      <h3>The Distribution Strategy — TikTok First</h3>
+      <p>The primary organic distribution mechanism for Sonari is the reaction video. The buyer films the recipient hearing their Sonari for the first time. The genuine emotional response — surprise, recognition, tears, joy — is the most authentic content TikTok rewards. It cannot be manufactured. It cannot be scripted. It happens because the song actually knows the person.</p>
+      <p>The target buyer demographic — ages 25 to 35 — is the core TikTok purchasing demographic. Every reaction video is simultaneously an advertisement, a product demonstration, and social proof that the promise is real. No marketing budget produces content this authentic.</p>
+
+      <h3>The Viral Event Model</h3>
+      <p>The projections below represent organic baseline growth without a significant viral event. Sonari's product is uniquely positioned for TikTok virality because the emotional response it generates is authentic, visually compelling, and impossible to manufacture — the exact combination the platform algorithm rewards most aggressively.</p>
+      <p>A TikTok video reaching five million views with a 0.5% conversion rate generates 25,000 transactions from a single piece of organic content. At $22.87 net per transaction that is $571,750 in net revenue from one video. One grandmother hearing her song for the first time. Filmed on a phone. No ad spend.</p>
+      <p>A single viral moment at any stage compresses months of projected growth into days. The conservative scenario of 1,000 monthly transactions could be achieved in a single afternoon. The moderate scenario of 10,000 transactions could be achieved in a single weekend. The projections below are baselines. The upside is not modeled because it is not modelable — it is a function of emotional truth connecting with the right audience at the right moment.</p>
+
+      <h3>The Occasion Calendar</h3>
+      <p>Mother's Day and Valentine's Day are the highest-priority launch windows. Father's Day, graduation season, and the holiday window follow as the platform matures. International expansion targets South Korea and Japan for premium gift culture, India for extraordinary occasion density, and UK, Australia, and Canada for immediate language-aligned growth.</p>
+
+      <h3>Unit Economics and P&amp;L</h3>
+      <p>At $25 flat per transaction the unit economics are extraordinary. All generation and infrastructure costs are estimated at 2–3× published consumer rates to account for enterprise API pricing, five-minute song length, and high-quality audio delivery. These figures are validated directionally through founder testing and are intentionally conservative.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Conservative</th>
+              <th>Moderate</th>
+              <th>Post-Viral</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row">
+              <td>Monthly Transactions</td>
+              <td>1,000</td>
+              <td>10,000</td>
+              <td>100,000+</td>
+            </tr>
+            <tr>
+              <td>Gross Revenue @ $25</td>
+              <td>$25,000</td>
+              <td>$250,000</td>
+              <td>$2,500,000</td>
+            </tr>
+            <tr class="section-row">
+              <td><strong>Cost of Goods Sold</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="subrow">
+              <td>Suno Generation (3× est. enterprise rate)</td>
+              <td>$1,080</td>
+              <td>$10,800</td>
+              <td>$108,000</td>
+            </tr>
+            <tr class="subrow">
+              <td>AWS Storage &amp; Data Transfer (2×)</td>
+              <td>$32</td>
+              <td>$320</td>
+              <td>$3,200</td>
+            </tr>
+            <tr class="subrow">
+              <td>Payment Processing (Stripe 2.9% + $0.30)</td>
+              <td>$1,030</td>
+              <td>$10,300</td>
+              <td>$103,000</td>
+            </tr>
+            <tr class="section-row">
+              <td><strong>Total COGS</strong></td>
+              <td><strong>$2,142</strong></td>
+              <td><strong>$21,420</strong></td>
+              <td><strong>$214,200</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Gross Profit</strong></td>
+              <td><strong>$22,858</strong></td>
+              <td><strong>$228,580</strong></td>
+              <td><strong>$2,285,800</strong></td>
+            </tr>
+            <tr class="section-row">
+              <td><strong>Gross Margin</strong></td>
+              <td><strong>91.4%</strong></td>
+              <td><strong>91.4%</strong></td>
+              <td><strong>91.4%</strong></td>
+            </tr>
+            <tr class="subrow">
+              <td>AWS Infrastructure (fixed)</td>
+              <td>$400</td>
+              <td>$1,500</td>
+              <td>$5,000</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>NET BEFORE OVERHEAD (Monthly)</strong></td>
+              <td><strong>$22,458</strong></td>
+              <td><strong>$227,080</strong></td>
+              <td><strong>$2,280,800</strong></td>
+            </tr>
+            <tr class="highlight-gold">
+              <td><strong>NET BEFORE OVERHEAD (Annual)</strong></td>
+              <td><strong>$269,496</strong></td>
+              <td><strong>$2,724,960</strong></td>
+              <td><strong>$27,369,600</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footnote">Suno generation costs estimated at 3× published consumer credit rate pending enterprise API negotiation. AWS infrastructure estimated at 2× baseline to account for five-minute WAV-quality audio delivery. Actual costs at negotiated volume expected to be at or below these figures.</p>
+
+      <p>Three observations from the numbers. First — 91.4% gross margin is not a rounding error. The marginal cost of producing a Sonari is the Suno generation fee and payment processing. Everything else is a fixed cost that spreads across every transaction. Second — streaming and library revenue from the thematic catalog is not in these numbers at all. It compounds on top of every scenario beginning in year two. Third — the optimistic scenario at 100,000 monthly transactions may represent a post-viral steady state rather than a peak aspiration. TikTok does not grow linearly.</p>
+
+      <h3>The Acquisition Value Pathway</h3>
+      <p>The long-term strategic prize is the dataset — an irreplaceable, continuously growing map of how motivational architecture produces emotional resonance in music, accumulated from real transactions with real emotional outcomes.</p>
+      <p>Spotify knows what you listen to. Apple Music knows when you listen. Amazon Music knows what you buy. None of them know why any of it resonates. Sonari's dataset answers the why — and at scale that answer is worth more than any catalog, any subscriber base, or any revenue multiple in the music streaming industry.</p>
+      <p>Primary acquisition targets: Spotify, Apple Music, Amazon Music, Google, and major AI research laboratories seeking proprietary human behavioral datasets with demonstrated real-world emotional resonance.</p>
+    </div>
+  </article>
+
+  <!-- 10 -->
+  <article class="section" id="s10">
+    <header class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Platform Strategy<br><em>and IP Integrity</em></h2>
+    </header>
+    <div class="prose">
+      <p>Sonari Music Group's platform strategy reflects the same conviction that has guided every chapter of Steve Griffin's career — respect for the creative act is not optional. It is the foundation.</p>
+
+      <h3>The Current Engine — Suno</h3>
+      <p>Suno is the current generation engine for Sonari's vocal song production. Its latest model produces professional-quality output in the intimate singer-songwriter style that Sonari's generational voice architecture requires. On paid commercial tiers, Suno assigns output rights to the subscriber — meaning the songs Sonari commissions belong to Sonari Music Group.</p>
+      <p>The US Copyright Office ruled in January 2025 that purely AI-generated content cannot be copyrighted. This is not a weakness in Sonari's position. What is copyrightable — and what Sonari owns without question — is the substantial human creative contribution embedded in every Sonari: the Three Life Drivers framework, the Voice Engine architecture, the lyrical structure and content, the Driver Validation Pass, and the compositional brief. Sonari is the songwriter. Suno is the session musician. The song belongs to Sonari.</p>
+
+      <h3>The Long-Term Engine — Proprietary</h3>
+      <p>The endgame is a proprietary Sonari model trained on the accumulating dataset of commissioned songs — inputs, outputs, Driver profiles, generational imprint data, and emotional resonance outcomes. By year three, Sonari will have sufficient data to fine-tune a model that understands Driver-based emotional resonance natively.</p>
+      <p>At that point Sonari is no longer dependent on any third-party platform. The IP question becomes entirely clean. The dataset becomes the model. The model becomes the moat. And the moat is built from every transaction Sonari has ever completed. This is why every song matters from day one. Not just as a product delivered. As a data point accumulated.</p>
+    </div>
+  </article>
+
+  <!-- 11 -->
+  <article class="section" id="s11">
+    <header class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">What a Sonari Is Not —<br><em>The Full Declaration</em></h2>
+    </header>
+    <div class="prose">
+      <p>This section exists for the skeptic. For the working musician who hears artificial intelligence and feels the threat. For the journalist looking for the easy critique. For the investor who has seen too many AI novelty products.</p>
+
+      <h3>It Is Not a Replacement for Human Artistry</h3>
+      <p>Joni Mitchell writing Blue was an act of human courage and vulnerability that no system can replicate. Bob Dylan finding the words for Blowin' in the Wind was a moment of human genius that belongs to him and to history. A Sonari does not attempt any of this. It tries to make one specific person feel completely known on an important day in their life. Those are different missions — and the fact that a Sonari cannot do what Dylan did is not a limitation. It is the point.</p>
+
+      <h3>It Is Not a Streaming Substitute</h3>
+      <p>The album you play on a long drive. The concert that changed you at nineteen. The song that got you through the divorce. These are irreplaceable. Sonari is not in that conversation. A Sonari is not for those moments. It is for the moment when you want to tell someone — in the most emotionally resonant medium human beings have ever produced — that you see them.</p>
+
+      <h3>It Is Not an AI Gimmick</h3>
+      <p>The critique of AI music is often valid — generic lyrical templates dressed in algorithmic production, content that sounds like music and means nothing. A Sonari is the opposite of this not because the technology is different but because the framework underneath it is different. The Three Life Drivers are not genre tags. The generational voice architecture is not a mood selector. The Voice Engine is not a prompt template. What separates a Sonari from AI-generated content is the same thing that separates a master craftsman's work from a factory product. Not the tools. The knowledge, the framework, and the intention applied through them.</p>
+
+      <h3>What It Is</h3>
+      <div class="pull-quote">
+        <p>A Sonari is the aria written for you. Not for the masses. For you.</p>
+      </div>
+      <p>One voice. One person. One five-minute song that knows exactly who is listening — because it was built from the inside out, from the architecture of their soul, in the sonic language of the years they were becoming themselves.</p>
+      <p>That has never existed before. It exists now.</p>
+    </div>
+  </article>
+
+  <!-- 12 -->
+  <article class="section" id="s12">
+    <header class="section-header">
+      <span class="section-num">12</span>
+      <h2 class="section-title">Responding to the Critics</h2>
+    </header>
+    <div class="prose">
+      <p>The criticism will come from working musicians. It will be sincere and it will deserve a sincere response.</p>
+      <p>The argument will go something like this: AI music devalues human creativity. It displaces working songwriters. It reduces the complexity of human experience to data points and produces something that sounds like music but lacks the authentic human origin that makes music matter.</p>
+      <p>These concerns are legitimate. Sonari takes them seriously.</p>
+
+      <h3>What Sonari Agrees With</h3>
+      <p>The training data question is real. The music industry's concerns about unauthorized use of copyrighted recordings to train AI models are valid. This is precisely why Sonari's platform strategy prioritizes generators with clean licensing histories and why the long-term roadmap moves toward a proprietary model trained on Sonari's own accumulated dataset — not on the copyrighted catalog of working artists.</p>
+
+      <h3>Where Sonari Differs</h3>
+      <p>A Sonari does not replace the music a working artist makes. It replaces the Hallmark card. The generic happy birthday played on someone's voicemail. Nobody argues that Hallmark cards displaced great literature. The comparison category matters.</p>
+      <p>Traditional music generalizes for mass resonance. A great song finds the universal truth inside a specific experience and broadcasts it to everyone who has ever felt that way. A Sonari engineers individual resonance. It finds the specific truth inside one person's experience and delivers it back to them. These are not competing functions. They are complementary ones.</p>
+      <p>The question Sonari asks is never whether a Sonari equals Tapestry. The question is whether it makes the recipient feel known on their birthday. Those are different questions with different answers and different purposes.</p>
+
+      <h3>What Sonari Will Never Say</h3>
+      <p>Sonari will never claim to replace human artistry. It will never position itself as superior to music made by human beings. It will never minimize the legitimate concerns of working musicians about the AI music landscape.</p>
+      <p>And it will never forget that the founder of this company spent years inside the music industry protecting the rights and dignity of artists — and walked away from a significant financial opportunity rather than compromise that conviction. Sonari Music Group was built by someone who has always believed that the creative act is sacred. That belief is not a marketing position. It is the foundation.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- Closing -->
+<div class="closing">
+  <div class="gold-rule" style="margin: 0 auto 2rem;"></div>
+  <p class="closing-name">SONARI MUSIC GROUP</p>
+  <span class="closing-url">sonari.music</span>
+  <p class="closing-sub">A Division of the Compass Institute for Authentic Enterprise &amp; Leadership</p>
+  <p class="closing-sub" style="margin-top: 0.5rem;">Franklin, Tennessee &nbsp;·&nbsp; February 2026 &nbsp;·&nbsp; Confidential</p>
+</div>
+
+<footer>
+  <p>© 2026 Sonari Music Group. All rights reserved.</p>
+  <p>Brand &amp; Product Foundation Document &nbsp;·&nbsp; Confidential</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll-reveal
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
